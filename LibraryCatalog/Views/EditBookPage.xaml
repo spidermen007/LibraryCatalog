@@ -1,0 +1,28 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LibraryCatalog.Views.EditBookPage"
+             Title="Редактирование">
+
+    <StackLayout Padding="10">
+
+        <Entry x:Name="TitleEntry" Placeholder="Название"/>
+        <Entry x:Name="GenreEntry" Placeholder="Жанр"/>
+
+        <Picker x:Name="AuthorPicker" Title="Выберите автора"/>
+
+        <Label Text="Год:" FontAttributes="Bold"/>
+        <Label x:Name="YearLabel" FontSize="18"/>
+
+        <Slider x:Name="YearSlider" Minimum="1900" Maximum="2025"/>
+        <Stepper x:Name="YearStepper" Minimum="1900" Maximum="2025" Increment="1"/>
+
+        <StackLayout Orientation="Horizontal">
+            <Label Text="В наличии:" VerticalOptions="Center"/>
+            <Switch x:Name="AvailabilitySwitch"/>
+        </StackLayout>
+
+        <Button Text="Сохранить" Clicked="OnSaveClicked"/>
+        <Button Text="Отменить" Clicked="OnCancelClicked"/>
+
+    </StackLayout>
+</ContentPage>

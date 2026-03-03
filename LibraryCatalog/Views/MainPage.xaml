@@ -1,0 +1,30 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LibraryCatalog.Views.MainPage"
+             Title="Библиотека">
+
+    <StackLayout Padding="10">
+        <Label Text="Список книг" FontSize="24" HorizontalOptions="Center"/>
+
+        <CollectionView x:Name="BooksCollection">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="Gray" Padding="10" Margin="5">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBookTapped"
+                                                  CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+                        <StackLayout>
+                            <Label Text="{Binding Title}" FontAttributes="Bold"/>
+                            <Label Text="{Binding Genre}" FontSize="12"/>
+                            <Label Text="{Binding Year}" FontSize="12"/>
+                        </StackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Добавить книгу" Clicked="OnAddBookClicked"/>
+        <Button Text="Авторы" Clicked="OnAuthorsClicked"/>
+    </StackLayout>
+</ContentPage>

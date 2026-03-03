@@ -1,0 +1,27 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LibraryCatalog.Views.AuthorListPage"
+             Title="Авторы">
+
+    <StackLayout Padding="10">
+        <Label Text="Список авторов" FontSize="24" HorizontalOptions="Center"/>
+
+        <CollectionView x:Name="AuthorCollection">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="5">
+                        <StackLayout>
+                            <Label Text="{Binding Name}" FontAttributes="Bold"/>
+                            <Label Text="{Binding Bio}" FontSize="12"/>
+                        </StackLayout>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAuthorTapped" CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Добавить автора" Clicked="OnAddAuthorClicked"/>
+    </StackLayout>
+</ContentPage>

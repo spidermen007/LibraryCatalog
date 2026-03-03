@@ -1,0 +1,12 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LibraryCatalog.Views.EditAuthorPage"
+             Title="Редактирование автора">
+
+    <StackLayout Padding="10">
+        <Entry x:Name="NameEntry" Placeholder="Имя"/>
+        <Editor x:Name="BioEditor" Placeholder="Биография" HeightRequest="100"/>
+        <Button Text="Сохранить" Clicked="OnSaveClicked"/>
+        <Button Text="Удалить" TextColor="Red" Clicked="OnDeleteClicked"/>
+    </StackLayout>
+</ContentPage>
